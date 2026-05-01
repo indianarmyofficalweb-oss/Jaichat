@@ -1,0 +1,6 @@
+{
+  "name": "JaiChat",
+  "description": "A full-featured real-time communication platform featuring chat, voice/video calls, social moments, and an integrated wallet system.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": []
+}

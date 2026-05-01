@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #07c160; /* WeChat Green */
+  --color-primary-dark: #06ae56;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f7f7f7;
+  color: #1a1a1a;
+}
+

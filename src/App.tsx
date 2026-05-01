@@ -24,6 +24,7 @@ import JaiStore from './pages/JaiStore';
 import NovaMap from './pages/NovaMap';
 import Reels from './pages/Reels';
 import Scanner from './pages/Scanner';
+import AutoTrendSound from './pages/AutoTrendSound';
 import JaiGPT from './pages/JaiGPT';
 import Login from './pages/Login';
 
@@ -120,6 +121,7 @@ function AppContent() {
                 <Route path="/visual-shop" element={<VisualShop />} />
                 <Route path="/map" element={<NovaMap />} />
                 <Route path="/reels" element={<Reels />} />
+                <Route path="/auto-trend-sound" element={<AutoTrendSound />} />
                 <Route path="/scan" element={<Scanner />} />
                 <Route path="/gpt" element={<JaiGPT />} />
                 <Route path="*" element={<Navigate to="/chats" />} />
@@ -144,6 +146,7 @@ function getPageTitle(pathname: string) {
   if (pathname.includes('/visual-shop')) return 'Visual Search';
   if (pathname.includes('/map')) return 'Nova Map';
   if (pathname.includes('/reels')) return 'Reels';
+  if (pathname.includes('/auto-trend-sound')) return 'AI Trend Sound';
   if (pathname.includes('/scan')) return 'Scan & Pay';
   if (pathname.includes('/gpt')) return 'JaiGPT';
   return 'JaiChat';

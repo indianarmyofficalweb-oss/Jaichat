@@ -109,6 +109,13 @@ export default function Reels() {
         </div>
         <div className="flex items-center gap-4">
           <button 
+            onClick={() => navigate('/auto-trend-sound')}
+            className="w-10 h-10 bg-gradient-to-r from-primary to-blue-600 backdrop-blur-md rounded-full flex items-center justify-center text-white shadow-lg animate-pulse"
+            title="Auto Trend Sound"
+          >
+            <Music size={20} />
+          </button>
+          <button 
             onClick={() => setShowAddModal(true)}
             className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white"
           >

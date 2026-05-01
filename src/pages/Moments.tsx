@@ -3,8 +3,10 @@ import { collection, query, orderBy, onSnapshot, addDoc, serverTimestamp } from 
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { useStore } from '../store';
 import { motion } from 'framer-motion';
-import { Heart, MessageCircle, Share2, Camera, User } from 'lucide-react';
+import { Heart, MessageCircle, Share2, Camera, User, Music } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+
+import { useNavigate } from 'react-router-dom';
 
 interface Post {
   id: string;
@@ -15,9 +17,14 @@ interface Post {
   comments: number;
   createdAt: any;
   author?: any;
+  song?: {
+    title: string;
+    artist: string;
+  };
 }
 
 export default function Moments() {
+  const navigate = useNavigate();
   const { user, profile } = useStore();
   const [posts, setPosts] = useState<Post[]>([]);
   const [showPostModal, setShowPostModal] = useState(false);
@@ -93,6 +100,18 @@ export default function Moments() {
               <h4 className="font-bold text-gray-900 leading-tight">{post.author?.displayName}</h4>
               <p className="text-[15px] text-gray-800 leading-normal">{post.content}</p>
               
+              {post.song && (
+                <div className="bg-primary/5 border border-primary/10 rounded-xl p-2 flex items-center gap-2">
+                  <div className="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+                    <Music size={14} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold text-primary truncate leading-tight">{post.song.title}</p>
+                    <p className="text-[9px] text-gray-400 truncate leading-tight">{post.song.artist}</p>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center gap-6 pt-1">
                 <button className="flex items-center gap-1.5 text-gray-500 hover:text-red-500 transition-colors">
                   <Heart size={18} />
@@ -139,6 +158,12 @@ export default function Moments() {
               className="w-full h-32 bg-gray-50 rounded-2xl p-4 focus:outline-none focus:ring-2 focus:ring-primary/50 text-[15px] resize-none"
             />
             <div className="flex justify-end gap-3 mt-4">
+              <button 
+                onClick={() => navigate('/auto-trend-sound')}
+                className="flex-1 py-2 bg-gradient-to-r from-primary/10 to-blue-500/10 text-primary border border-primary/20 rounded-full font-bold flex items-center justify-center gap-2 hover:from-primary/20 transition-all"
+              >
+                <Music size={16} /> AI Sound
+              </button>
               <button 
                 onClick={() => setShowPostModal(false)}
                 className="px-6 py-2 rounded-full font-bold text-gray-500 hover:bg-gray-100 transition-colors"
